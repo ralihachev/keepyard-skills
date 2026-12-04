@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "keepyard": { "command": "keepyard", "args": ["mcp"] }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "keepyard",
+  "displayName": "Keepyard",
+  "version": "1.0.0",
+  "description": "Deploy what you build with Claude Code to your company's Keepyard: private by default, built in a sandbox, with logs, variables, databases and rollback. Adds the deploy-to-keepyard skill and the keepyard MCP server (needs the keepyard CLI).",
+  "author": { "name": "Keepyard", "url": "https://keepyard.dev/?ref=dir-plugin" },
+  "homepage": "https://keepyard.dev/?ref=dir-plugin",
+  "repository": "https://github.com/ralihachev/keepyard-skills",
+  "license": "MIT",
+  "keywords": ["deploy", "hosting", "self-hosted", "internal-tools", "mcp", "platform"]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "keepyard",
+  "owner": { "name": "Keepyard", "url": "https://keepyard.dev" },
+  "plugins": [
+    {
+      "name": "keepyard",
+      "source": "./",
+      "description": "Deploy from Claude Code to your company's Keepyard: the deploy-to-keepyard skill plus the keepyard MCP server.",
+      "version": "1.0.0"
+    }
+  ]
+}
