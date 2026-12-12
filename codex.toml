@@ -1,0 +1,4 @@
+# Add this section to ~/.codex/config.toml only if the server is absent.
+[mcp_servers.keepyard]
+command = "keepyard"
+args = ["mcp"]

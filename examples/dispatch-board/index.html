@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatch board</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; font:17px/1.5 system-ui; color:#152d21; background:#f6f5eb }
+  main { width:min(92%,680px); margin:10vh auto }
+  h1 { font-size:clamp(34px,6vw,52px); margin:0; line-height:1.12; letter-spacing:-.05em }
+  section { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:24px 0 }
+  article { padding:24px; background:white; border:1px solid #dfe1d4; border-radius:14px }
+  h2 { font-size:20px; margin:0 }
+  output { display:block; font-size:42px; margin:10px 0 }
+  button { background:#173c29; color:white; padding:12px 16px; border:none; font:inherit; border-radius:8px; cursor:pointer }
+  button:disabled { opacity:.5; cursor:default }
+  small { font-size:14px; color:#53645b }
+  #reset { background:transparent; color:inherit; text-decoration:underline }
+</style>
+<main>
+  <small>SALES / SAMPLE ORDERS</small>
+  <h1>Dispatch board</h1>
+  <p id="total" role="status"></p>
+  <section>
+    <article data-orders="3"><h2>North</h2><output></output><button aria-label="Collect one North order">Collect one</button></article>
+    <article data-orders="5"><h2>South</h2><output></output><button aria-label="Collect one South order">Collect one</button></article>
+  </section>
+  <small>Changes stay in this tab until you reload.</small>
+  <button id="reset">Reset</button>
+</main>
+<script>
+  const depots = Array.from(document.querySelectorAll("article"));
+  function update() {
+    let count = 0;
+    for (const depot of depots) {
+      count += depot.quantity;
+      depot.querySelector("output").value = depot.quantity;
+      depot.querySelector("button").disabled = depot.quantity === 0;
+    }
+    document.getElementById("total").textContent = count + " awaiting pickup";
+  }
+  for (const depot of depots) {
+    depot.querySelector("button").onclick = () => { depot.quantity--; update(); };
+  }
+  function reset() {
+    for (const depot of depots) depot.quantity = Number(depot.dataset.orders);
+    update();
+  }
+  document.getElementById("reset").onclick = reset;
+  reset();
+</script>
+</html>

@@ -1,1 +1,10 @@
 .DS_Store
+.env
+.env.*
+*.key
+*.pem
+.keepyard.json
+.platform.json
+__pycache__/
+.venv/
+node_modules/

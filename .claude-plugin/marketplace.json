@@ -1,12 +1,18 @@
 {
   "name": "keepyard",
-  "owner": { "name": "Keepyard", "url": "https://keepyard.dev" },
+  "owner": {
+    "name": "Keepyard",
+    "url": "https://keepyard.dev"
+  },
   "plugins": [
     {
       "name": "keepyard",
       "source": "./",
-      "description": "Deploy from Claude Code to your company's Keepyard: the deploy-to-keepyard skill plus the keepyard MCP server.",
-      "version": "1.0.0"
+      "description": "Deploy apps to your own Keepyard workspace, inspect builds and logs, and roll back releases. Includes the deploy-to-keepyard skill and MCP configuration for the Keepyard CLI.",
+      "version": "1.1.0"
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Keepyard deployment skill and local MCP server configuration for self-hosted team apps."
+  }
 }
